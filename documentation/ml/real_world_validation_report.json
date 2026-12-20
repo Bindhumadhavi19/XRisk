@@ -1,0 +1,818 @@
+{
+  "report_version": "1.0",
+  "generated_at": "2026-12-03T17:37:40.663026+00:00",
+  "validation_status": "completed",
+  "genuine_empirical_validation_completed": true,
+  "network_access_used": false,
+  "built_in_demo_datasets_modified": false,
+  "datasets_evaluated_count": 2,
+  "methodology": {
+    "holdout_test_size": 0.2,
+    "cv_folds": 5,
+    "random_seed": 42,
+    "conformal_alpha": 0.1,
+    "classification_cv": "Stratified K-Fold with independent TabularPreprocessor per training fold",
+    "regression_cv": "Seeded K-Fold with independent TabularPreprocessor per training fold",
+    "regression_uncertainty": "Split-conformal residual quantile on held-out calibration partition (never in-sample training residuals)"
+  },
+  "datasets": [
+    {
+      "dataset_id": "uci_breast_cancer_diagnostic",
+      "name": "Breast Cancer Wisconsin (Diagnostic)",
+      "domain": "Clinical Oncology / Healthcare",
+      "source": "UCI Machine Learning Repository \u2014 WDBC (Street, Wolberg & Mangasarian, IS&T/SPIE 1993; Operations Research 1995) bundled offline in scikit-learn",
+      "license": "CC BY 4.0 (UCI ML Repository) / BSD-3-Clause (scikit-learn)",
+      "dataset_origin": "sklearn_offline_builtin_real_world",
+      "is_synthetic": false,
+      "target_column": "diagnosis",
+      "target_definition": "Binary FNA breast mass diagnosis: 'malignant' (positive adverse class) vs 'benign' computed from digitized fine-needle aspirate nuclear morphology.",
+      "meets_500_row_guideline": true,
+      "dataset_limitations": [
+        "569 clinical instances with continuous numeric morphological features only (no categorical features or natural missingness).",
+        "Diagnostic biopsy cohort characteristics differ from general screening populations."
+      ],
+      "dataset_summary": {
+        "total_valid_rows": 569,
+        "raw_feature_count": 30,
+        "encoded_feature_count": 30,
+        "holdout_train_rows": 456,
+        "holdout_test_rows": 113,
+        "target_distribution": {
+          "class_counts": {
+            "benign": 357,
+            "malignant": 212
+          },
+          "num_classes": 2,
+          "min_class_count": 212,
+          "max_class_count": 357,
+          "imbalance_ratio": 1.68
+        }
+      },
+      "validation_config": {
+        "holdout_test_size": 0.2,
+        "random_seed": 42,
+        "split_fingerprint": "9c6c0df13d55",
+        "preprocessor_scope": "fit_per_training_split_only",
+        "xai_computed_per_candidate": false,
+        "max_execution_seconds": 60.0,
+        "cv_strategy": "stratified_k_fold",
+        "requested_cv_folds": 5,
+        "effective_cv_folds": 5,
+        "cv_enabled": true,
+        "min_fold_test_rows": 113,
+        "small_sample_cv_warning": false,
+        "cv_reliability_note": "Evaluated across 5 balanced folds (~113+ test rows per fold).",
+        "cv_cap_reason": null
+      },
+      "reliability_warnings": [],
+      "candidates": [
+        {
+          "model_type": "logistic_regression",
+          "model_name": "L2_Logistic_Regression",
+          "model_family": "linear",
+          "status": "ok",
+          "holdout_metrics": {
+            "accuracy": 0.9912,
+            "precision_macro": 0.9931,
+            "recall_macro": 0.9881,
+            "f1_macro": 0.9905,
+            "brier_score": 0.0139,
+            "ece": 0.026,
+            "mce": 0.4228,
+            "roc_auc": 0.9973,
+            "pr_auc": 0.9962,
+            "positive_class": "malignant"
+          },
+          "holdout_train_time_ms": 2070.891,
+          "holdout_inference_time_ms": 1.919,
+          "cv_folds_completed": 5,
+          "cv_metrics": {
+            "accuracy": {
+              "mean": 0.9754,
+              "std": 0.0115,
+              "n": 5
+            },
+            "precision_macro": {
+              "mean": 0.9766,
+              "std": 0.0129,
+              "n": 5
+            },
+            "recall_macro": {
+              "mean": 0.9708,
+              "std": 0.012,
+              "n": 5
+            },
+            "f1_macro": {
+              "mean": 0.9735,
+              "std": 0.0123,
+              "n": 5
+            },
+            "roc_auc": {
+              "mean": 0.9951,
+              "std": 0.004,
+              "n": 5
+            },
+            "pr_auc": {
+              "mean": 0.9938,
+              "std": 0.0042,
+              "n": 5
+            },
+            "brier_score": {
+              "mean": 0.0201,
+              "std": 0.0062,
+              "n": 5
+            },
+            "ece": {
+              "mean": 0.023,
+              "std": 0.0065,
+              "n": 5
+            },
+            "mce": {
+              "mean": 0.3556,
+              "std": 0.0866,
+              "n": 5
+            }
+          },
+          "cv_train_time_ms": {
+            "mean": 1892.3826,
+            "std": 38.9107,
+            "n": 5
+          },
+          "cv_inference_time_ms": {
+            "mean": 1.8804,
+            "std": 0.1135,
+            "n": 5
+          }
+        },
+        {
+          "model_type": "random_forest",
+          "model_name": "Random_Forest_Classifier",
+          "model_family": "tree",
+          "status": "ok",
+          "holdout_metrics": {
+            "accuracy": 0.9646,
+            "precision_macro": 0.9621,
+            "recall_macro": 0.9621,
+            "f1_macro": 0.9621,
+            "brier_score": 0.0307,
+            "ece": 0.0401,
+            "mce": 0.504,
+            "roc_auc": 0.9903,
+            "pr_auc": 0.9884,
+            "positive_class": "malignant"
+          },
+          "holdout_train_time_ms": 402.805,
+          "holdout_inference_time_ms": 10.397,
+          "cv_folds_completed": 5,
+          "cv_metrics": {
+            "accuracy": {
+              "mean": 0.9543,
+              "std": 0.0098,
+              "n": 5
+            },
+            "precision_macro": {
+              "mean": 0.9535,
+              "std": 0.0119,
+              "n": 5
+            },
+            "recall_macro": {
+              "mean": 0.9491,
+              "std": 0.0115,
+              "n": 5
+            },
+            "f1_macro": {
+              "mean": 0.9509,
+              "std": 0.0105,
+              "n": 5
+            },
+            "roc_auc": {
+              "mean": 0.9897,
+              "std": 0.0099,
+              "n": 5
+            },
+            "pr_auc": {
+              "mean": 0.9879,
+              "std": 0.0084,
+              "n": 5
+            },
+            "brier_score": {
+              "mean": 0.0331,
+              "std": 0.0065,
+              "n": 5
+            },
+            "ece": {
+              "mean": 0.0358,
+              "std": 0.0114,
+              "n": 5
+            },
+            "mce": {
+              "mean": 0.3446,
+              "std": 0.1869,
+              "n": 5
+            }
+          },
+          "cv_train_time_ms": {
+            "mean": 232.9304,
+            "std": 19.0801,
+            "n": 5
+          },
+          "cv_inference_time_ms": {
+            "mean": 11.7414,
+            "std": 1.917,
+            "n": 5
+          }
+        },
+        {
+          "model_type": "gradient_boosting",
+          "model_name": "Gradient_Boosting_Classifier",
+          "model_family": "tree",
+          "status": "ok",
+          "holdout_metrics": {
+            "accuracy": 0.9646,
+            "precision_macro": 0.9621,
+            "recall_macro": 0.9621,
+            "f1_macro": 0.9621,
+            "brier_score": 0.0322,
+            "ece": 0.0274,
+            "mce": 0.2509,
+            "roc_auc": 0.9916,
+            "pr_auc": 0.9886,
+            "positive_class": "malignant"
+          },
+          "holdout_train_time_ms": 697.609,
+          "holdout_inference_time_ms": 3.364,
+          "cv_folds_completed": 5,
+          "cv_metrics": {
+            "accuracy": {
+              "mean": 0.9578,
+              "std": 0.0158,
+              "n": 5
+            },
+            "precision_macro": {
+              "mean": 0.9583,
+              "std": 0.0175,
+              "n": 5
+            },
+            "recall_macro": {
+              "mean": 0.952,
+              "std": 0.0177,
+              "n": 5
+            },
+            "f1_macro": {
+              "mean": 0.9546,
+              "std": 0.017,
+              "n": 5
+            },
+            "roc_auc": {
+              "mean": 0.9916,
+              "std": 0.0046,
+              "n": 5
+            },
+            "pr_auc": {
+              "mean": 0.9891,
+              "std": 0.0053,
+              "n": 5
+            },
+            "brier_score": {
+              "mean": 0.0316,
+              "std": 0.0103,
+              "n": 5
+            },
+            "ece": {
+              "mean": 0.0312,
+              "std": 0.0103,
+              "n": 5
+            },
+            "mce": {
+              "mean": 0.4814,
+              "std": 0.1951,
+              "n": 5
+            }
+          },
+          "cv_train_time_ms": {
+            "mean": 704.845,
+            "std": 13.0881,
+            "n": 5
+          },
+          "cv_inference_time_ms": {
+            "mean": 2.2364,
+            "std": 0.2095,
+            "n": 5
+          }
+        }
+      ],
+      "comparison_summary": {
+        "completed_candidates": 3,
+        "best_by_metric": {
+          "f1_macro": {
+            "model_name": "L2_Logistic_Regression",
+            "value": 0.9735,
+            "source": "cv_mean"
+          },
+          "accuracy": {
+            "model_name": "L2_Logistic_Regression",
+            "value": 0.9754,
+            "source": "cv_mean"
+          },
+          "roc_auc": {
+            "model_name": "L2_Logistic_Regression",
+            "value": 0.9951,
+            "source": "cv_mean"
+          },
+          "brier_score": {
+            "model_name": "L2_Logistic_Regression",
+            "value": 0.0201,
+            "source": "cv_mean"
+          }
+        },
+        "policy_note": "Benchmark metrics reflect empirical performance under identical splits and preprocessing. Production prediction defaults remain unchanged until explicitly configured."
+      },
+      "provenance": {
+        "schema_version": "1.0",
+        "dataset_sha256": "2bb503b9a2e488c97b88d36acfc2cc08b0aa7e028766182f5b18712bb1965c54",
+        "random_seed": 42,
+        "split_config": {
+          "strategy": "stratified_holdout",
+          "test_size": 0.2,
+          "random_seed": 42,
+          "split_fingerprint": "9c6c0df13d55",
+          "train_rows": 456,
+          "test_rows": 113,
+          "total_valid_rows": 569,
+          "cv_strategy": "stratified_k_fold",
+          "requested_cv_folds": 5,
+          "effective_cv_folds": 5,
+          "preprocessor_scope": "fit_per_training_split_only"
+        },
+        "preprocessing": {
+          "fitted_on": "train_split_only",
+          "fitted_train_rows": 456,
+          "max_categories": 20,
+          "numerical_feature_count": 30,
+          "categorical_feature_count": 0,
+          "dropped_feature_count": 0,
+          "encoded_feature_count": 30,
+          "numerical_features": [
+            "mean_radius",
+            "mean_texture",
+            "mean_perimeter",
+            "mean_area",
+            "mean_smoothness",
+            "mean_compactness",
+            "mean_concavity",
+            "mean_concave_points",
+            "mean_symmetry",
+            "mean_fractal_dimension",
+            "radius_error",
+            "texture_error",
+            "perimeter_error",
+            "area_error",
+            "smoothness_error",
+            "compactness_error",
+            "concavity_error",
+            "concave_points_error",
+            "symmetry_error",
+            "fractal_dimension_error",
+            "worst_radius",
+            "worst_texture",
+            "worst_perimeter",
+            "worst_area",
+            "worst_smoothness",
+            "worst_compactness",
+            "worst_concavity",
+            "worst_concave_points",
+            "worst_symmetry",
+            "worst_fractal_dimension"
+          ],
+          "categorical_features": [],
+          "dropped_features": []
+        },
+        "models": [
+          {
+            "model_type": "logistic_regression",
+            "model_name": "L2_Logistic_Regression",
+            "model_family": "linear",
+            "hyperparameters": {
+              "learning_rate": 0.25,
+              "max_iter": 350,
+              "l2_penalty": 0.01
+            },
+            "status": "ok"
+          },
+          {
+            "model_type": "random_forest",
+            "model_name": "Random_Forest_Classifier",
+            "model_family": "tree",
+            "hyperparameters": {
+              "n_estimators": 100,
+              "max_depth": 6,
+              "min_samples_leaf": 2,
+              "max_features": "sqrt",
+              "random_state": 42,
+              "n_jobs": 1
+            },
+            "status": "ok"
+          },
+          {
+            "model_type": "gradient_boosting",
+            "model_name": "Gradient_Boosting_Classifier",
+            "model_family": "tree",
+            "hyperparameters": {
+              "learning_rate": 0.08,
+              "n_estimators": 100,
+              "max_depth": 3,
+              "min_samples_leaf": 2,
+              "subsample": 1.0,
+              "random_state": 42
+            },
+            "status": "ok"
+          }
+        ],
+        "library_versions": {
+          "python": "3.12.10",
+          "flask": "3.1.3",
+          "pymongo": "4.18.2",
+          "numpy": "1.26.4",
+          "scipy": "1.14.1",
+          "scikit-learn": "1.6.1",
+          "shap": "0.47.2",
+          "lime": "0.2.0.1"
+        }
+      },
+      "total_benchmark_time_ms": 17770.08
+    },
+    {
+      "dataset_id": "lars_diabetes_progression",
+      "name": "Diabetes Quantitative Disease Progression (LARS)",
+      "domain": "Endocrinology / Clinical Risk",
+      "source": "LARS Study (Efron, Hastie, Johnstone & Tibshirani, Annals of Statistics 2004; https://www4.stat.ncsu.edu/~boos/var.select/diabetes.html) bundled offline in scikit-learn",
+      "license": "Public Research Benchmark / BSD-3-Clause (scikit-learn)",
+      "dataset_origin": "sklearn_offline_builtin_real_world",
+      "is_synthetic": false,
+      "target_column": "disease_progression_1yr",
+      "target_definition": "Quantitative measure of diabetes disease progression one year after baseline from 10 clinical physiological predictors (age, sex, BMI, BP, 6 blood serum markers).",
+      "meets_500_row_guideline": false,
+      "dataset_limitations": [
+        "442 rows (< 500 preferred threshold), limiting statistical power for small subgroup comparisons.",
+        "All 10 features are published pre-centered and L2-normalized by scikit-learn (sex appears as binary normalized values)."
+      ],
+      "dataset_summary": {
+        "total_valid_rows": 442,
+        "raw_feature_count": 10,
+        "encoded_feature_count": 10,
+        "holdout_train_rows": 354,
+        "holdout_test_rows": 88,
+        "target_distribution": {
+          "min": 25.0,
+          "max": 346.0,
+          "mean": 152.1335,
+          "std": 77.093,
+          "median": 140.5
+        }
+      },
+      "validation_config": {
+        "holdout_test_size": 0.2,
+        "random_seed": 42,
+        "split_fingerprint": "65f2d901ca4f",
+        "preprocessor_scope": "fit_per_training_split_only",
+        "xai_computed_per_candidate": false,
+        "max_execution_seconds": 60.0,
+        "cv_strategy": "k_fold",
+        "requested_cv_folds": 5,
+        "effective_cv_folds": 5,
+        "cv_enabled": true,
+        "min_fold_test_rows": 88,
+        "small_sample_cv_warning": false,
+        "cv_reliability_note": "Evaluated across 5 balanced folds (~88+ test rows per fold).",
+        "cv_cap_reason": null
+      },
+      "reliability_warnings": [
+        {
+          "code": "BELOW_PREFERRED_500_ROWS",
+          "severity": "info",
+          "message": "Dataset contains 442 usable rows (below the 500-row preferred empirical benchmark guideline).",
+          "total_valid_rows": 442
+        }
+      ],
+      "candidates": [
+        {
+          "model_type": "ridge_regression",
+          "model_name": "Ridge_Linear_Regression",
+          "model_family": "linear",
+          "status": "ok",
+          "holdout_metrics": {
+            "mae": 47.1981,
+            "mse": 3308.692,
+            "rmse": 57.5212,
+            "r2": 0.4602,
+            "explained_variance": 0.4649
+          },
+          "holdout_train_time_ms": 3.565,
+          "holdout_inference_time_ms": 0.271,
+          "cv_folds_completed": 5,
+          "cv_metrics": {
+            "mae": {
+              "mean": 44.8378,
+              "std": 1.2961,
+              "n": 5
+            },
+            "mse": {
+              "mean": 3034.6598,
+              "std": 210.672,
+              "n": 5
+            },
+            "rmse": {
+              "mean": 55.0612,
+              "std": 1.9112,
+              "n": 5
+            },
+            "r2": {
+              "mean": 0.4863,
+              "std": 0.0362,
+              "n": 5
+            },
+            "explained_variance": {
+              "mean": 0.4943,
+              "std": 0.0371,
+              "n": 5
+            }
+          },
+          "cv_train_time_ms": {
+            "mean": 2.1392,
+            "std": 0.183,
+            "n": 5
+          },
+          "cv_inference_time_ms": {
+            "mean": 0.1744,
+            "std": 0.0339,
+            "n": 5
+          },
+          "conformal_uncertainty": {
+            "status": "ok",
+            "method": "split_conformal",
+            "nominal_coverage": 0.9,
+            "alpha": 0.1,
+            "proper_train_rows": 266,
+            "calibration_rows": 88,
+            "residuals_source": "dedicated_calibration_partition_only",
+            "interval_half_width": 94.8278,
+            "empirical_holdout_coverage": 0.9205,
+            "note": "Split-conformal 90% marginal prediction interval (\u00b194.8278) calibrated on 88 held-out calibration rows; represents marginal coverage assuming exchangeability, NOT guaranteed individual certainty."
+          }
+        },
+        {
+          "model_type": "random_forest",
+          "model_name": "Random_Forest_Regressor",
+          "model_family": "tree",
+          "status": "ok",
+          "holdout_metrics": {
+            "mae": 49.3201,
+            "mse": 3492.2879,
+            "rmse": 59.0956,
+            "r2": 0.4302,
+            "explained_variance": 0.4347
+          },
+          "holdout_train_time_ms": 230.363,
+          "holdout_inference_time_ms": 9.275,
+          "cv_folds_completed": 5,
+          "cv_metrics": {
+            "mae": {
+              "mean": 47.2894,
+              "std": 2.7865,
+              "n": 5
+            },
+            "mse": {
+              "mean": 3357.6252,
+              "std": 425.5235,
+              "n": 5
+            },
+            "rmse": {
+              "mean": 57.8502,
+              "std": 3.7054,
+              "n": 5
+            },
+            "r2": {
+              "mean": 0.4329,
+              "std": 0.0585,
+              "n": 5
+            },
+            "explained_variance": {
+              "mean": 0.4401,
+              "std": 0.0615,
+              "n": 5
+            }
+          },
+          "cv_train_time_ms": {
+            "mean": 232.4038,
+            "std": 6.9468,
+            "n": 5
+          },
+          "cv_inference_time_ms": {
+            "mean": 7.7912,
+            "std": 1.9636,
+            "n": 5
+          },
+          "conformal_uncertainty": {
+            "status": "ok",
+            "method": "split_conformal",
+            "nominal_coverage": 0.9,
+            "alpha": 0.1,
+            "proper_train_rows": 266,
+            "calibration_rows": 88,
+            "residuals_source": "dedicated_calibration_partition_only",
+            "interval_half_width": 101.5177,
+            "empirical_holdout_coverage": 0.9091,
+            "note": "Split-conformal 90% marginal prediction interval (\u00b1101.5177) calibrated on 88 held-out calibration rows; represents marginal coverage assuming exchangeability, NOT guaranteed individual certainty."
+          }
+        },
+        {
+          "model_type": "gradient_boosting",
+          "model_name": "Gradient_Boosting_Regressor",
+          "model_family": "tree",
+          "status": "ok",
+          "holdout_metrics": {
+            "mae": 49.0653,
+            "mse": 3515.4608,
+            "rmse": 59.2913,
+            "r2": 0.4265,
+            "explained_variance": 0.4407
+          },
+          "holdout_train_time_ms": 137.121,
+          "holdout_inference_time_ms": 0.683,
+          "cv_folds_completed": 5,
+          "cv_metrics": {
+            "mae": {
+              "mean": 48.0998,
+              "std": 2.8468,
+              "n": 5
+            },
+            "mse": {
+              "mean": 3437.1899,
+              "std": 484.2776,
+              "n": 5
+            },
+            "rmse": {
+              "mean": 58.5063,
+              "std": 4.213,
+              "n": 5
+            },
+            "r2": {
+              "mean": 0.4187,
+              "std": 0.076,
+              "n": 5
+            },
+            "explained_variance": {
+              "mean": 0.4249,
+              "std": 0.0793,
+              "n": 5
+            }
+          },
+          "cv_train_time_ms": {
+            "mean": 145.6962,
+            "std": 13.8615,
+            "n": 5
+          },
+          "cv_inference_time_ms": {
+            "mean": 0.7026,
+            "std": 0.0545,
+            "n": 5
+          },
+          "conformal_uncertainty": {
+            "status": "ok",
+            "method": "split_conformal",
+            "nominal_coverage": 0.9,
+            "alpha": 0.1,
+            "proper_train_rows": 266,
+            "calibration_rows": 88,
+            "residuals_source": "dedicated_calibration_partition_only",
+            "interval_half_width": 100.854,
+            "empirical_holdout_coverage": 0.8977,
+            "note": "Split-conformal 90% marginal prediction interval (\u00b1100.854) calibrated on 88 held-out calibration rows; represents marginal coverage assuming exchangeability, NOT guaranteed individual certainty."
+          }
+        }
+      ],
+      "comparison_summary": {
+        "completed_candidates": 3,
+        "best_by_metric": {
+          "r2": {
+            "model_name": "Ridge_Linear_Regression",
+            "value": 0.4863,
+            "source": "cv_mean"
+          },
+          "rmse": {
+            "model_name": "Ridge_Linear_Regression",
+            "value": 55.0612,
+            "source": "cv_mean"
+          },
+          "mae": {
+            "model_name": "Ridge_Linear_Regression",
+            "value": 44.8378,
+            "source": "cv_mean"
+          },
+          "explained_variance": {
+            "model_name": "Ridge_Linear_Regression",
+            "value": 0.4943,
+            "source": "cv_mean"
+          }
+        },
+        "policy_note": "Benchmark metrics reflect empirical performance under identical splits and preprocessing. Production prediction defaults remain unchanged until explicitly configured."
+      },
+      "provenance": {
+        "schema_version": "1.0",
+        "dataset_sha256": "9b19f1146948afda2a01b5a87ede338b2440dccba20579ded2eb62d1b5b52b16",
+        "random_seed": 42,
+        "split_config": {
+          "strategy": "seeded_random_holdout",
+          "test_size": 0.2,
+          "random_seed": 42,
+          "split_fingerprint": "65f2d901ca4f",
+          "train_rows": 354,
+          "test_rows": 88,
+          "total_valid_rows": 442,
+          "cv_strategy": "k_fold",
+          "requested_cv_folds": 5,
+          "effective_cv_folds": 5,
+          "preprocessor_scope": "fit_per_training_split_only"
+        },
+        "preprocessing": {
+          "fitted_on": "train_split_only",
+          "fitted_train_rows": 354,
+          "max_categories": 20,
+          "numerical_feature_count": 10,
+          "categorical_feature_count": 0,
+          "dropped_feature_count": 0,
+          "encoded_feature_count": 10,
+          "numerical_features": [
+            "age",
+            "sex",
+            "bmi",
+            "bp",
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5",
+            "s6"
+          ],
+          "categorical_features": [],
+          "dropped_features": []
+        },
+        "models": [
+          {
+            "model_type": "ridge_regression",
+            "model_name": "Ridge_Linear_Regression",
+            "model_family": "linear",
+            "hyperparameters": {
+              "l2_penalty": 0.1
+            },
+            "status": "ok"
+          },
+          {
+            "model_type": "random_forest",
+            "model_name": "Random_Forest_Regressor",
+            "model_family": "tree",
+            "hyperparameters": {
+              "n_estimators": 100,
+              "max_depth": 6,
+              "min_samples_leaf": 2,
+              "max_features": 1.0,
+              "random_state": 42,
+              "n_jobs": 1
+            },
+            "status": "ok"
+          },
+          {
+            "model_type": "gradient_boosting",
+            "model_name": "Gradient_Boosting_Regressor",
+            "model_family": "tree",
+            "hyperparameters": {
+              "learning_rate": 0.08,
+              "n_estimators": 100,
+              "max_depth": 3,
+              "min_samples_leaf": 2,
+              "subsample": 1.0,
+              "random_state": 42
+            },
+            "status": "ok"
+          }
+        ],
+        "library_versions": {
+          "python": "3.12.10",
+          "flask": "3.1.3",
+          "pymongo": "4.18.2",
+          "numpy": "1.26.4",
+          "scipy": "1.14.1",
+          "scikit-learn": "1.6.1",
+          "shap": "0.47.2",
+          "lime": "0.2.0.1"
+        }
+      },
+      "total_benchmark_time_ms": 2436.43
+    }
+  ],
+  "scientific_disclosures": [
+    "Observed scores reflect strictly the evaluated datasets under the recorded splits and hyperparameters; no model family is claimed universally best.",
+    "Offline benchmark metrics do not alone establish clinical, financial, or operational production readiness.",
+    "Built-in 12-sector synthetic demo datasets were excluded and remain unmodified."
+  ]
+}

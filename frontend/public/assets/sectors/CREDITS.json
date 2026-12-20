@@ -1,0 +1,98 @@
+[
+  {
+    "sector_id": "healthcare",
+    "filename": "healthcare.jpg",
+    "commons_title": "File:20250808 Intensive care unit bed.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20250808_Intensive_care_unit_bed.jpg",
+    "license": "CC BY 4.0",
+    "author": "<span title=\"Spanish wikimedian"
+  },
+  {
+    "sector_id": "finance",
+    "filename": "finance.jpg",
+    "commons_title": "File:Manhattan skyline from Upper New York Bay, 20231001 1041 0889.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Manhattan_skyline_from_Upper_New_York_Bay,_20231001_1041_0889.jpg",
+    "license": "CC BY 4.0",
+    "author": "Jakub Ha\u0142un"
+  },
+  {
+    "sector_id": "education",
+    "filename": "education.jpg",
+    "commons_title": "File:Large lecture hall at Brown University.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Large_lecture_hall_at_Brown_University.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Kenneth C. Zirkel"
+  },
+  {
+    "sector_id": "government",
+    "filename": "government.jpg",
+    "commons_title": "File:2024-St. Petersburg City Hall-Municipal Building-01.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2024-St._Petersburg_City_Hall-Municipal_Building-01.jpg",
+    "license": "CC BY 4.0",
+    "author": "Myotus"
+  },
+  {
+    "sector_id": "cybersecurity",
+    "filename": "cybersecurity.jpg",
+    "commons_title": "File:BalticServers data center.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Fleshas&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:F"
+  },
+  {
+    "sector_id": "environment",
+    "filename": "environment.jpg",
+    "commons_title": "File:Landscape of Faial (Azores) with wind turbines 2011.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Landscape_of_Faial_(Azores)_with_wind_turbines_2011.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "JopkeB"
+  },
+  {
+    "sector_id": "manufacturing",
+    "filename": "manufacturing.jpg",
+    "commons_title": "File:BMW Leipzig MEDIA 050719 Download Karosseriebau max.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:BMW_Leipzig_MEDIA_050719_Download_Karosseriebau_max.jpg",
+    "license": "CC BY-SA 2.0 de",
+    "author": "BMW Werk Leipzig"
+  },
+  {
+    "sector_id": "agriculture",
+    "filename": "agriculture.jpg",
+    "commons_title": "File:Irrigation and Water (20150827-NRCS-LSC-0363).jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Irrigation_and_Water_(20150827-NRCS-LSC-0363).jpg",
+    "license": "Public domain",
+    "author": "USDAgov"
+  },
+  {
+    "sector_id": "transportation",
+    "filename": "transportation.jpg",
+    "commons_title": "File:Porte-conteneurs Maersk Congo Tanger med.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Porte-conteneurs_Maersk_Congo_Tanger_med.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Bertrand SOUBEYRAND"
+  },
+  {
+    "sector_id": "energy",
+    "filename": "energy.jpg",
+    "commons_title": "File:Photovoltaic power plant in Bavaria.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Photovoltaic_power_plant_in_Bavaria.jpg",
+    "license": "CC BY 2.0",
+    "author": "Michael Betke"
+  },
+  {
+    "sector_id": "retail",
+    "filename": "retail.jpg",
+    "commons_title": "File:Dalian large Shopping Mall 2005.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Dalian_large_Shopping_Mall_2005.jpg",
+    "license": "Public domain",
+    "author": "Wikimedia Commons Contributor"
+  },
+  {
+    "sector_id": "custom",
+    "filename": "custom.jpg",
+    "commons_title": "File:Frontier Supercomputer (1).jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(1).jpg",
+    "license": "CC BY 2.0",
+    "author": "OLCF at ORNL"
+  }
+]

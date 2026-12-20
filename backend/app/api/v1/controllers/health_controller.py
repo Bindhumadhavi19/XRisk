@@ -9,6 +9,7 @@ dispatch; services stay framework-agnostic.
 
 from flask import current_app
 
+from app.errors.exceptions import ServiceUnavailableAPIError
 from app.services.health_service import HealthService
 from app.utils.responses import success_response
 
@@ -19,4 +20,9 @@ def get_health():
         environment=current_app.config["ENV"],
     )
     status = service.get_status()
+    if not status["database"]["reachable"]:
+        raise ServiceUnavailableAPIError(
+            "Database service is unavailable",
+            details=status,
+        )
     return success_response(data=status, message="Service is healthy")

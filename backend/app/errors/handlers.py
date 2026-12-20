@@ -10,6 +10,7 @@ full details go to the structured logger only.
 """
 
 from flask import current_app
+from flask_limiter.errors import RateLimitExceeded
 from werkzeug.exceptions import HTTPException
 
 from app.errors.exceptions import APIError
@@ -23,6 +24,17 @@ def register_error_handlers(app) -> None:
             "handled API error: %s", err.message, extra={"status_code": err.status_code}
         )
         return error_response(err.code, err.message, err.status_code, err.details)
+
+    @app.errorhandler(RateLimitExceeded)
+    def handle_rate_limit(err: RateLimitExceeded):
+        current_app.logger.warning(
+            "rate limit exceeded: %s", getattr(err, "description", ""), extra={"status_code": 429}
+        )
+        return error_response(
+            "RATE_LIMIT_EXCEEDED",
+            "Too many requests. Please slow down and try again shortly.",
+            429,
+        )
 
     @app.errorhandler(HTTPException)
     def handle_http_exception(err: HTTPException):
