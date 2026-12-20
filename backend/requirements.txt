@@ -11,3 +11,5 @@ scipy>=1.11,<1.15
 scikit-learn>=1.4,<1.7
 shap>=0.45,<0.48
 lime==0.2.0.1
+
+gunicorn>=23.0,<24.0
