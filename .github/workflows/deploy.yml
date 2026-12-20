@@ -19,8 +19,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VITE_API_BASE_URL: https://xrisk-backend.onrender.com/api/v1
-
+      VITE_API_BASE_URL: https://xrisk-production.up.railway.app/api/v1
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
