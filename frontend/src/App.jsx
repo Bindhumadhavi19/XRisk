@@ -86,6 +86,13 @@ export default function App() {
   const [uiError, setUiError] = useState(null);
   const [result, setResult] = useState(null);
   const [authUser, setAuthUser] = useState(null);
+  const [authChecking, setAuthChecking] = useState(Boolean(getAuthToken()));
+  const [authMode, setAuthMode] = useState("login");
+  const [authName, setAuthName] = useState("");
+  const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [authSubmitting, setAuthSubmitting] = useState(false);
   const [runHistory, setRunHistory] = useState([]);
 
   const [benchmarkResult, setBenchmarkResult] = useState(null);
@@ -166,7 +173,10 @@ export default function App() {
         .catch(() => {
           clearAuthToken();
           setAuthUser(null);
-        });
+        })
+        .finally(() => setAuthChecking(false));
+    } else {
+      setAuthChecking(false);
     }
     const onUnauth = () => {
       setAuthUser(null);
@@ -179,6 +189,40 @@ export default function App() {
     window.addEventListener("xrisk:unauthorized", onUnauth);
     return () => window.removeEventListener("xrisk:unauthorized", onUnauth);
   }, [checkHealth, loadLibraryCatalog]);
+
+  const handleAuthSubmit = async (event) => {
+    event.preventDefault();
+    setAuthError("");
+    setAuthSubmitting(true);
+    try {
+      const response = authMode === "register"
+        ? await registerAccount({ name: authName.trim(), email: authEmail.trim(), password: authPassword })
+        : await loginAccount({ email: authEmail.trim(), password: authPassword });
+      if (!response?.user) throw new Error("Authentication succeeded, but the user profile was not returned.");
+      setAuthUser(response.user);
+      setAuthPassword("");
+      setActiveView("dashboard");
+      loadLibraryCatalog();
+    } catch (error) {
+      setAuthError(error.message || "Unable to authenticate. Please try again.");
+    } finally {
+      setAuthSubmitting(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await logoutAccount();
+    clearAuthToken();
+    setAuthUser(null);
+    setRunHistory([]);
+    setResult(null);
+    setLibraryDatasets([]);
+    setSelectedLibraryDataset(null);
+    setActiveView("dashboard");
+    setAuthMode("login");
+    setAuthPassword("");
+    setAuthError("");
+  };
 
   const recordRunInHistory = (apiResponse, label, sectorLabel) => {
     const primaryMetric =
@@ -217,7 +261,6 @@ export default function App() {
       });
       return;
     }
-
     if (selectedFile.size > MAX_UPLOAD_BYTES) {
       setFile(null);
       setCsvMeta(null);
@@ -437,8 +480,7 @@ export default function App() {
           ? selectedLibraryDataset.name
           : sourceMode === "upload" && file
           ? file.name
-          : csvMeta?.filename || "Remote URL CSV";
-      const sectorLabel =
+          : csvMeta?.filename || "Remote URL CSV";      const sectorLabel =
         sourceMode === "library" && selectedLibraryDataset
           ? selectedLibraryDataset.sector
           : sourceMode === "upload"
@@ -459,6 +501,54 @@ export default function App() {
 
   const latestRun = runHistory[0] || null;
 
+  if (authChecking) {
+    return (
+      <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#100A0D", color: "#FFF1F2" }}>
+        <div className="xr-auth-card" role="status">Checking your XRisk session...</div>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "1.25rem", background: "#100A0D", color: "#FFF1F2" }}>
+        <section className="xr-auth-card">
+          <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
+            <div className="xr-logo-badge" style={{ margin: "0 auto 0.8rem" }}>XR</div>
+            <h1 style={{ margin: 0, color: "#FFF1F2" }}>Welcome to XRisk</h1>
+            <p style={{ color: "#B9A5AB", fontSize: "0.85rem" }}>Sign in to access the Explainable ML Framework.</p>
+          </div>
+          <div className="xr-auth-tabs" role="tablist" aria-label="Account access">
+            <button type="button" role="tab" aria-selected={authMode === "login"} className={`xr-auth-tab ${authMode === "login" ? "active" : ""}`} onClick={() => { setAuthMode("login"); setAuthError(""); }}>Sign In</button>
+            <button type="button" role="tab" aria-selected={authMode === "register"} className={`xr-auth-tab ${authMode === "register" ? "active" : ""}`} onClick={() => { setAuthMode("register"); setAuthError(""); }}>Create Account</button>
+          </div>
+          {authError && <div className="xr-alert xr-alert-error" role="alert" style={{ marginBottom: "1rem" }}>{authError}</div>}
+          <form onSubmit={handleAuthSubmit}>
+            {authMode === "register" && (
+              <div className="xr-auth-field">
+                <label className="xr-auth-label" htmlFor="xr-auth-name">Full Name</label>
+                <input id="xr-auth-name" className="xr-auth-input" type="text" autoComplete="name" value={authName} onChange={(event) => setAuthName(event.target.value)} maxLength={100} required />
+              </div>
+            )}
+            <div className="xr-auth-field">
+              <label className="xr-auth-label" htmlFor="xr-auth-email">Email Address</label>
+              <input id="xr-auth-email" className="xr-auth-input" type="email" autoComplete="email" value={authEmail} onChange={(event) => setAuthEmail(event.target.value)} maxLength={254} required />
+            </div>
+            <div className="xr-auth-field">
+              <label className="xr-auth-label" htmlFor="xr-auth-password">Password</label>
+              <input id="xr-auth-password" className="xr-auth-input" type="password" autoComplete={authMode === "login" ? "current-password" : "new-password"} value={authPassword} onChange={(event) => setAuthPassword(event.target.value)} minLength={8} maxLength={128} required />
+              {authMode === "register" && <p style={{ color: "#B9A5AB", fontSize: "0.72rem", margin: "0.35rem 0 0" }}>Use at least 8 characters, including a letter and a number.</p>}
+            </div>
+            <button type="submit" className="xr-btn-primary" style={{ width: "100%", justifyContent: "center" }} disabled={authSubmitting}>
+              {authSubmitting ? "Please wait..." : authMode === "login" ? "Sign In to XRisk" : "Create XRisk Account"}
+            </button>
+          </form>
+          <p style={{ color: "#8E757D", fontSize: "0.72rem", textAlign: "center", margin: "1.25rem 0 0" }}>Secure access powered by your XRisk account.</p>
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className="xr-app-layout">
       <SidebarNav
@@ -478,6 +568,10 @@ export default function App() {
           healthError={healthError}
           onRefreshHealth={checkHealth}
         />
+        <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: "0.75rem", padding: "0.5rem 1.5rem", background: "#180F14", borderBottom: "1px solid #48232F" }}>
+          <span className="xr-user-pill">Signed in: {authUser.name || authUser.email}</span>
+          <button type="button" className="xr-btn-ghost" onClick={handleSignOut}>Sign Out</button>
+        </div>
 
         <main className="xr-main">
           {healthError && (
@@ -657,8 +751,7 @@ export default function App() {
                         </button>
                         <button
                           type="button"
-                          className="xr-btn-primary xr-btn-sm"
-                          onClick={() => handleRunLibraryDatasetNow(ds)}
+                          className="xr-btn-primary xr-btn-sm"                          onClick={() => handleRunLibraryDatasetNow(ds)}
                         >
                           Predict Risk Now
                         </button>
@@ -877,8 +970,7 @@ export default function App() {
 
           {activeView === "benchmark" && (
             <section className="xr-card">
-              <div className="xr-card-header">
-                <div>
+              <div className="xr-card-header">                <div>
                   <h2 className="xr-card-title">Fair Multi-Model Benchmarking Studio</h2>
                   <p className="xr-card-desc">
                     Compare Linear Baselines against Random Forest &amp; Gradient Boosting on frozen holdout splits and K-Fold cross-validation without data leakage.
