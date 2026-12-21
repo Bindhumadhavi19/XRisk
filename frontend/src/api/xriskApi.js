@@ -8,6 +8,7 @@
  */
 
 const DEFAULT_API_BASE_URL = "http://127.0.0.1:5000/api/v1";
+const PRODUCTION_RAILWAY_API_BASE_URL = "https://xrisk-production.up.railway.app/api/v1";
 const AUTH_TOKEN_KEY = "xrisk_access_token_v1";
 
 let inMemoryToken = null;
@@ -83,6 +84,9 @@ export function getApiBaseUrl() {
   }
   if (typeof window !== "undefined" && window.location && window.location.hostname) {
     const host = window.location.hostname.toLowerCase();
+    if (host.endsWith("github.io")) {
+      return PRODUCTION_RAILWAY_API_BASE_URL;
+    }
     if (host !== "localhost" && host !== "127.0.0.1" && host !== "::1") {
       return `${window.location.origin}/api/v1`;
     }

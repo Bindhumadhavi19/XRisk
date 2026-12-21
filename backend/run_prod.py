@@ -18,7 +18,7 @@ from app import create_app  # noqa: E402
 app = create_app("production")
 
 if __name__ == "__main__":
-    host = os.environ.get("HOST", "127.0.0.1")
+    host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", os.environ.get("FLASK_PORT", "5000")))
     threads = int(os.environ.get("WAITRESS_THREADS", "4"))
     connection_limit = int(os.environ.get("WAITRESS_CONNECTION_LIMIT", "100"))

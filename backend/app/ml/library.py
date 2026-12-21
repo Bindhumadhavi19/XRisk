@@ -26,6 +26,7 @@ import json
 import os
 from pathlib import Path
 import re
+import tempfile
 import threading
 from typing import Any
 import uuid
@@ -41,7 +42,11 @@ from app.ml.dataset import (
 )
 from app.ml.risk_mapping import build_column_schema
 
-_DATASETS_DIR = Path(__file__).resolve().parents[3] / "storage" / "datasets"
+_DEFAULT_REPO_DATASETS_DIR = (
+    Path(__file__).resolve().parents[3] / "storage" / "datasets"
+)
+_DATASETS_DIR = _DEFAULT_REPO_DATASETS_DIR
+_BUILTIN_DATASETS_DIR = Path(__file__).resolve().parents[2] / "storage" / "datasets"
 _DEFAULT_IMPORTED_DIR = _DATASETS_DIR / "imported"
 _MANIFEST_LOCK = threading.RLock()
 
@@ -416,8 +421,16 @@ _CATALOG_BY_ID = {item["id"]: item for item in DATASET_CATALOG_DEFINITIONS}
 def _get_imported_dir() -> Path:
     if has_app_context() and current_app.config.get("IMPORTED_DATASETS_DIR"):
         path = Path(current_app.config["IMPORTED_DATASETS_DIR"])
-    else:
+    elif _DATASETS_DIR != _DEFAULT_REPO_DATASETS_DIR:
+        path = _DATASETS_DIR / "imported"
+    elif _DEFAULT_REPO_DATASETS_DIR.is_dir():
         path = _DEFAULT_IMPORTED_DIR
+    elif os.environ.get("STORAGE_LOCAL_PATH"):
+        path = Path(os.environ["STORAGE_LOCAL_PATH"]) / "datasets" / "imported"
+    elif _BUILTIN_DATASETS_DIR.is_dir():
+        path = _BUILTIN_DATASETS_DIR / "imported"
+    else:
+        path = Path(tempfile.gettempdir()) / "xrisk_datasets_imported"
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -472,6 +485,12 @@ def _read_dataset_file(
         file_path = _get_imported_dir() / entry["filename"]
     else:
         file_path = _DATASETS_DIR / entry["filename"]
+        if (
+            not file_path.is_file()
+            and _DATASETS_DIR == _DEFAULT_REPO_DATASETS_DIR
+            and (_BUILTIN_DATASETS_DIR / entry["filename"]).is_file()
+        ):
+            file_path = _BUILTIN_DATASETS_DIR / entry["filename"]
 
     if not file_path.is_file():
         raise NotFoundAPIError(

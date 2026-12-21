@@ -8,4 +8,8 @@ __pycache__/
 .pytest_cache/
 node_modules/
 dist/
+!frontend/dist/
+frontend/dist/*
+!frontend/dist/app.bundle.js
 .DS_Store
+frontend/pages_dist/

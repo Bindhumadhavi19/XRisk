@@ -8,6 +8,7 @@ together the pieces defined elsewhere in `app/`.
 """
 
 from flask import Flask
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app.config import (
     get_config,
@@ -28,6 +29,10 @@ def create_app(config_name: str | None = None) -> Flask:
     config_class = get_config(config_name)
     app.config.from_object(config_class)
     validate_production_config(app)
+
+    if app.config.get("ENV") == "production":
+        # Honor Railway / reverse-proxy headers so rate limiting isolates real client IPs
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1)
 
     # 2. Logging (structured, request-scoped)
     configure_logging(app)

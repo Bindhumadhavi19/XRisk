@@ -30,7 +30,7 @@ def _read_cors_origins(default_val: str) -> list[str]:
     raw = os.environ.get("CORS_ORIGINS")
     if raw is None:
         raw = os.environ.get("CORS_ALLOWED_ORIGINS", default_val)
-    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+    return [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
 
 
 class BaseConfig:
